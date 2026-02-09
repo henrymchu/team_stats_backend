@@ -1,8 +1,42 @@
 import random
+from base64 import b64encode
 
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+
+NBA_TEAM_COLORS = {
+    "Atlanta Hawks": "#E03A3E",
+    "Boston Celtics": "#007A33",
+    "Brooklyn Nets": "#000000",
+    "Charlotte Hornets": "#1D1160",
+    "Chicago Bulls": "#CE1141",
+    "Cleveland Cavaliers": "#860038",
+    "Dallas Mavericks": "#00538C",
+    "Denver Nuggets": "#0E2240",
+    "Detroit Pistons": "#C8102E",
+    "Golden State Warriors": "#1D428A",
+    "Houston Rockets": "#CE1141",
+    "Indiana Pacers": "#002D62",
+    "LA Clippers": "#C8102E",
+    "Los Angeles Lakers": "#552583",
+    "Memphis Grizzlies": "#5D76A9",
+    "Miami Heat": "#98002E",
+    "Milwaukee Bucks": "#00471B",
+    "Minnesota Timberwolves": "#0C2340",
+    "New Orleans Pelicans": "#0C2340",
+    "New York Knicks": "#006BB6",
+    "Oklahoma City Thunder": "#007AC1",
+    "Orlando Magic": "#0077C0",
+    "Philadelphia 76ers": "#006BB6",
+    "Phoenix Suns": "#1D1160",
+    "Portland Trail Blazers": "#E03A3E",
+    "Sacramento Kings": "#5A2D81",
+    "San Antonio Spurs": "#C4CED4",
+    "Toronto Raptors": "#CE1141",
+    "Utah Jazz": "#002B5C",
+    "Washington Wizards": "#002B5C",
+}
 
 NBA_TEAMS = [
     "Atlanta Hawks", "Boston Celtics", "Brooklyn Nets",
@@ -107,5 +141,30 @@ def bar_chart_wins_data(request):
                 "label": "Total Wins",
                 "data": wins,
             },
+        ],
+    })
+
+
+def _make_logo_svg(team_name, color):
+    initials = "".join(word[0] for word in team_name.split())
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">'
+        f'<rect width="64" height="64" rx="8" fill="{color}"/>'
+        f'<text x="32" y="38" text-anchor="middle" font-size="20" '
+        f'font-family="Arial,sans-serif" font-weight="bold" fill="white">'
+        f'{initials}</text></svg>'
+    )
+    return "data:image/svg+xml;base64," + b64encode(svg.encode()).decode()
+
+
+@api_view(["GET"])
+def team_logos(request):
+    return Response({
+        "teams": [
+            {
+                "name": team,
+                "logo": _make_logo_svg(team, NBA_TEAM_COLORS[team]),
+            }
+            for team in NBA_TEAMS
         ],
     })
