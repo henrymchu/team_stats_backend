@@ -4,6 +4,20 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 
+NBA_TEAMS = [
+    "Atlanta Hawks", "Boston Celtics", "Brooklyn Nets",
+    "Charlotte Hornets", "Chicago Bulls", "Cleveland Cavaliers",
+    "Dallas Mavericks", "Denver Nuggets", "Detroit Pistons",
+    "Golden State Warriors", "Houston Rockets", "Indiana Pacers",
+    "LA Clippers", "Los Angeles Lakers", "Memphis Grizzlies",
+    "Miami Heat", "Milwaukee Bucks", "Minnesota Timberwolves",
+    "New Orleans Pelicans", "New York Knicks", "Oklahoma City Thunder",
+    "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns",
+    "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs",
+    "Toronto Raptors", "Utah Jazz", "Washington Wizards",
+]
+
+
 @api_view(["GET"])
 def line_chart_data(request):
     labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -24,25 +38,26 @@ def line_chart_data(request):
 
 
 @api_view(["GET"])
-def bar_chart_data(request):
-    teams = [
-        "Atlanta Hawks", "Boston Celtics", "Brooklyn Nets",
-        "Charlotte Hornets", "Chicago Bulls", "Cleveland Cavaliers",
-        "Dallas Mavericks", "Denver Nuggets", "Detroit Pistons",
-        "Golden State Warriors", "Houston Rockets", "Indiana Pacers",
-        "LA Clippers", "Los Angeles Lakers", "Memphis Grizzlies",
-        "Miami Heat", "Milwaukee Bucks", "Minnesota Timberwolves",
-        "New Orleans Pelicans", "New York Knicks", "Oklahoma City Thunder",
-        "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns",
-        "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs",
-        "Toronto Raptors", "Utah Jazz", "Washington Wizards",
-    ]
+def bar_chart_points_data(request):
     return Response({
-        "labels": teams,
+        "labels": NBA_TEAMS,
         "datasets": [
             {
                 "label": "Average Points Per Game",
-                "data": [round(random.uniform(98.0, 122.0), 1) for _ in teams],
+                "data": [round(random.uniform(98.0, 122.0), 1) for _ in NBA_TEAMS],
+            },
+        ],
+    })
+
+
+@api_view(["GET"])
+def bar_chart_steals_data(request):
+    return Response({
+        "labels": NBA_TEAMS,
+        "datasets": [
+            {
+                "label": "Steals Per Game",
+                "data": [round(random.uniform(5.0, 10.0), 1) for _ in NBA_TEAMS],
             },
         ],
     })
