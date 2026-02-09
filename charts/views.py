@@ -61,3 +61,16 @@ def bar_chart_steals_data(request):
             },
         ],
     })
+
+
+@api_view(["GET"])
+def bar_chart_rebounds_data(request):
+    return Response({
+        "labels": NBA_TEAMS,
+        "datasets": [
+            {
+                "label": "Rebounds Per Game",
+                "data": [round(random.uniform(38.0, 52.0), 1) for _ in NBA_TEAMS],
+            },
+        ],
+    })
