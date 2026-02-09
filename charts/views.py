@@ -76,18 +76,22 @@ def bar_chart_rebounds_data(request):
     })
 
 
-def _generate_wins(num_teams=30, games_per_team=82, min_wins=15):
+def _generate_wins(num_teams=30, games_per_team=82, min_wins=15, max_wins=73):
     """Generate random win totals that sum to the correct league total.
 
     In an 82-game season with 30 teams, there are (30 * 82) / 2 = 1230
     total games. Each game produces exactly one win and one loss, so
-    total wins across all teams must equal 1230. Every team gets at
-    least min_wins wins.
+    total wins across all teams must equal 1230. Every team gets between
+    min_wins and max_wins wins.
     """
     total_wins = (num_teams * games_per_team) // 2
-    remaining = total_wins - (min_wins * num_teams)
-    cuts = sorted(random.sample(range(1, remaining), num_teams - 1))
-    extra = [cuts[0]] + [cuts[i] - cuts[i - 1] for i in range(1, len(cuts))] + [remaining - cuts[-1]]
+    max_extra = max_wins - min_wins
+    while True:
+        remaining = total_wins - (min_wins * num_teams)
+        cuts = sorted(random.sample(range(1, remaining), num_teams - 1))
+        extra = [cuts[0]] + [cuts[i] - cuts[i - 1] for i in range(1, len(cuts))] + [remaining - cuts[-1]]
+        if all(e <= max_extra for e in extra):
+            break
     wins = [min_wins + e for e in extra]
     random.shuffle(wins)
     return wins
