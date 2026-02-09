@@ -187,3 +187,51 @@ def team_logos(request):
             for team in NBA_TEAMS
         ],
     })
+
+
+def _normalize(values):
+    lo, hi = min(values), max(values)
+    if lo == hi:
+        return [0.5] * len(values)
+    return [(v - lo) / (hi - lo) for v in values]
+
+
+@api_view(["GET"])
+def team_rankings(request):
+    wins = _generate_wins()
+    points = [round(random.uniform(98.0, 122.0), 1) for _ in NBA_TEAMS]
+    steals = [round(random.uniform(5.0, 10.0), 1) for _ in NBA_TEAMS]
+    rebounds = [round(random.uniform(38.0, 52.0), 1) for _ in NBA_TEAMS]
+
+    norm_wins = _normalize(wins)
+    norm_points = _normalize(points)
+    norm_steals = _normalize(steals)
+    norm_rebounds = _normalize(rebounds)
+
+    scores = [
+        round(0.64 * w + 0.12 * p + 0.12 * s + 0.12 * r, 4)
+        for w, p, s, r in zip(norm_wins, norm_points, norm_steals, norm_rebounds)
+    ]
+
+    rankings = sorted(
+        [
+            {
+                "rank": 0,
+                "team": team,
+                "score": score,
+                "wins": w,
+                "points_per_game": p,
+                "steals_per_game": s,
+                "rebounds_per_game": r,
+            }
+            for team, score, w, p, s, r
+            in zip(NBA_TEAMS, scores, wins, points, steals, rebounds)
+        ],
+        key=lambda x: x["score"],
+        reverse=True,
+    )
+
+    for i, entry in enumerate(rankings, start=1):
+        entry["rank"] = i
+
+    return Response({"rankings": rankings})
