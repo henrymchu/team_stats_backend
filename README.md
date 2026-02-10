@@ -1,11 +1,21 @@
 # Team Stats Backend
 
-A Django REST Framework backend that serves fake NBA team statistics data.
+A Django REST Framework backend that serves NBA team statistics data, persisted in a SQLite database.
 
 ## Setup
 
 ```bash
 pip install django djangorestframework django-cors-headers
+python3 manage.py migrate
+python3 manage.py seed_data
+```
+
+The `seed_data` command populates the database with all 30 NBA teams and realistic season stats. It is idempotent — re-running it will clear and regenerate stats for the season.
+
+To seed a specific season:
+
+```bash
+python3 manage.py seed_data --season 2023-24
 ```
 
 ## Run
@@ -16,17 +26,19 @@ python3 manage.py runserver
 
 ## Endpoints
 
+All stat endpoints accept an optional `?season=2024-25` query parameter. If omitted, the latest season is used.
+
 ### `GET /api/chart/bar/points/`
 
-Returns average points per game (98.0–122.0) for all 30 NBA teams.
+Returns average points per game for all 30 NBA teams.
 
 ### `GET /api/chart/bar/steals/`
 
-Returns steals per game (5.0–10.0) for all 30 NBA teams.
+Returns steals per game for all 30 NBA teams.
 
 ### `GET /api/chart/bar/rebounds/`
 
-Returns rebounds per game (38.0–52.0) for all 30 NBA teams.
+Returns rebounds per game for all 30 NBA teams.
 
 ### `GET /api/chart/bar/wins/`
 
@@ -43,6 +55,11 @@ Returns all 30 NBA teams ranked by a weighted composite score:
 - 12% points per game
 - 12% steals per game
 - 12% rebounds per game
+
+## Models
+
+- **Team** — name and conference (Eastern/Western)
+- **SeasonStats** — per-team, per-season stats (wins, points, steals, rebounds per game). Unique on (team, season).
 
 ## CORS
 
