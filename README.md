@@ -1,6 +1,6 @@
-# Graph Data API
+# Team Stats Backend
 
-A Django REST Framework backend that serves fake line chart data.
+A Django REST Framework backend that serves fake NBA team statistics data.
 
 ## Setup
 
@@ -14,23 +14,35 @@ pip install django djangorestframework django-cors-headers
 python3 manage.py runserver
 ```
 
-## Endpoint
+## Endpoints
 
-### `GET /api/chart/line/`
+### `GET /api/chart/bar/points/`
 
-Returns randomized line chart data with monthly labels and two datasets.
+Returns average points per game (98.0–122.0) for all 30 NBA teams.
 
-**Example response:**
+### `GET /api/chart/bar/steals/`
 
-```json
-{
-  "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-  "datasets": [
-    {"label": "Revenue", "data": [3421, 7102, 5834, 2190, 8456, 4312, 6789, 1923, 7541, 3267, 9012, 4578]},
-    {"label": "Expenses", "data": [1523, 4890, 3201, 6742, 2345, 5678, 1234, 4567, 6890, 3456, 2109, 5432]}
-  ]
-}
-```
+Returns steals per game (5.0–10.0) for all 30 NBA teams.
+
+### `GET /api/chart/bar/rebounds/`
+
+Returns rebounds per game (38.0–52.0) for all 30 NBA teams.
+
+### `GET /api/chart/bar/wins/`
+
+Returns total wins for all 30 NBA teams. Wins are constrained to sum to 1230 (correct for a 30-team, 82-game season), with a minimum of 15 and maximum of 73 wins per team.
+
+### `GET /api/teams/logos/`
+
+Returns each NBA team with a base64-encoded SVG logo. Logos use team colors and varied shapes (circle, square, diamond, hexagon, triangle) for visual contrast.
+
+### `GET /api/teams/rankings/`
+
+Returns all 30 NBA teams ranked by a weighted composite score:
+- 64% wins
+- 12% points per game
+- 12% steals per game
+- 12% rebounds per game
 
 ## CORS
 
