@@ -1,0 +1,36 @@
+{
+  "season": "2024-25",
+  "teams": [
+    {"name": "Atlanta Hawks",          "conference": "Eastern", "wins": 36, "points_per_game": 118.2, "steals_per_game": 7.4, "rebounds_per_game": 42.1},
+    {"name": "Boston Celtics",         "conference": "Eastern", "wins": 68, "points_per_game": 120.6, "steals_per_game": 8.1, "rebounds_per_game": 46.3},
+    {"name": "Brooklyn Nets",          "conference": "Eastern", "wins": 32, "points_per_game": 111.8, "steals_per_game": 6.9, "rebounds_per_game": 41.7},
+    {"name": "Charlotte Hornets",      "conference": "Eastern", "wins": 21, "points_per_game": 108.4, "steals_per_game": 7.2, "rebounds_per_game": 40.9},
+    {"name": "Chicago Bulls",          "conference": "Eastern", "wins": 39, "points_per_game": 113.7, "steals_per_game": 7.5, "rebounds_per_game": 43.8},
+    {"name": "Cleveland Cavaliers",    "conference": "Eastern", "wins": 52, "points_per_game": 112.3, "steals_per_game": 8.0, "rebounds_per_game": 45.1},
+    {"name": "Detroit Pistons",        "conference": "Eastern", "wins": 28, "points_per_game": 109.5, "steals_per_game": 6.8, "rebounds_per_game": 41.2},
+    {"name": "Indiana Pacers",         "conference": "Eastern", "wins": 50, "points_per_game": 121.8, "steals_per_game": 7.6, "rebounds_per_game": 44.6},
+    {"name": "Miami Heat",             "conference": "Eastern", "wins": 49, "points_per_game": 111.4, "steals_per_game": 7.9, "rebounds_per_game": 42.8},
+    {"name": "Milwaukee Bucks",        "conference": "Eastern", "wins": 52, "points_per_game": 115.8, "steals_per_game": 6.7, "rebounds_per_game": 45.5},
+    {"name": "New York Knicks",        "conference": "Eastern", "wins": 53, "points_per_game": 116.2, "steals_per_game": 7.8, "rebounds_per_game": 46.2},
+    {"name": "Orlando Magic",          "conference": "Eastern", "wins": 50, "points_per_game": 106.8, "steals_per_game": 7.1, "rebounds_per_game": 44.9},
+    {"name": "Philadelphia 76ers",     "conference": "Eastern", "wins": 35, "points_per_game": 113.1, "steals_per_game": 7.4, "rebounds_per_game": 43.4},
+    {"name": "Toronto Raptors",        "conference": "Eastern", "wins": 25, "points_per_game": 110.7, "steals_per_game": 8.3, "rebounds_per_game": 42.5},
+    {"name": "Washington Wizards",     "conference": "Eastern", "wins": 18, "points_per_game": 107.3, "steals_per_game": 6.5, "rebounds_per_game": 39.8},
+
+    {"name": "Dallas Mavericks",       "conference": "Western", "wins": 53, "points_per_game": 116.9, "steals_per_game": 7.2, "rebounds_per_game": 44.1},
+    {"name": "Denver Nuggets",         "conference": "Western", "wins": 59, "points_per_game": 115.3, "steals_per_game": 7.6, "rebounds_per_game": 46.8},
+    {"name": "Golden State Warriors",  "conference": "Western", "wins": 48, "points_per_game": 117.4, "steals_per_game": 8.4, "rebounds_per_game": 43.5},
+    {"name": "Houston Rockets",        "conference": "Western", "wins": 56, "points_per_game": 112.6, "steals_per_game": 8.7, "rebounds_per_game": 45.3},
+    {"name": "LA Clippers",            "conference": "Western", "wins": 45, "points_per_game": 114.8, "steals_per_game": 7.3, "rebounds_per_game": 43.2},
+    {"name": "Los Angeles Lakers",     "conference": "Western", "wins": 47, "points_per_game": 115.1, "steals_per_game": 7.0, "rebounds_per_game": 44.7},
+    {"name": "Memphis Grizzlies",      "conference": "Western", "wins": 27, "points_per_game": 108.2, "steals_per_game": 7.8, "rebounds_per_game": 42.3},
+    {"name": "Minnesota Timberwolves", "conference": "Western", "wins": 58, "points_per_game": 111.7, "steals_per_game": 9.1, "rebounds_per_game": 47.2},
+    {"name": "New Orleans Pelicans",   "conference": "Western", "wins": 30, "points_per_game": 110.3, "steals_per_game": 7.4, "rebounds_per_game": 41.8},
+    {"name": "Oklahoma City Thunder",  "conference": "Western", "wins": 61, "points_per_game": 118.6, "steals_per_game": 8.2, "rebounds_per_game": 46.1},
+    {"name": "Phoenix Suns",           "conference": "Western", "wins": 36, "points_per_game": 114.9, "steals_per_game": 7.1, "rebounds_per_game": 42.6},
+    {"name": "Portland Trail Blazers", "conference": "Western", "wins": 21, "points_per_game": 108.7, "steals_per_game": 6.6, "rebounds_per_game": 40.1},
+    {"name": "Sacramento Kings",       "conference": "Western", "wins": 42, "points_per_game": 116.3, "steals_per_game": 7.3, "rebounds_per_game": 43.9},
+    {"name": "San Antonio Spurs",      "conference": "Western", "wins": 22, "points_per_game": 107.8, "steals_per_game": 6.9, "rebounds_per_game": 41.4},
+    {"name": "Utah Jazz",              "conference": "Western", "wins": 17, "points_per_game": 105.4, "steals_per_game": 6.4, "rebounds_per_game": 39.2}
+  ]
+}
